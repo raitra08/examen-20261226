@@ -20,5 +20,16 @@
         </tr>
     <?php } ?>
     </table>
+
+    <form action="#" method="POST">
+        <p>Changer pourcentage</p>
+        <p> identifiant du chauffeur:
+            <input type="number">
+        </p>
+        <p> nouveau pourcentage du chauffeur:
+            <input type="number">
+        </p>
+        <input type="submit" value="changer">
+    </form>
 </body>
 </html>
