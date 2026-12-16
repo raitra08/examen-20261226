@@ -442,16 +442,16 @@ Test réalisé (avant et après modification) :
 | Fichier de routes | config/routes.php |
 | Contrôleurs | Controllers/InterventionController.php |
 | Modèles ou accès base de données | Models/InterventionModel.php |
-| Vues | views/form.php |
+| Vues | views/form.php, liste.php,salaire.php |
 | Configuration de la base | database/basecorrige.php |
 
 ### 7.2 Pages réalisées
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | ```Flight::route('GET /', [InterventionController::class, 'formulaire']);```| InterventionController - formulaire()| oui | E1 |
+| Saisie d'une intervention | ```Flight::route('GET /', [InterventionController::class, 'formulaire']);```| InterventionController - formulaire()| oui | E2 |
 | Liste par jour avec filtre sur la date | | | | |
-| Salaire journalier et modification des pourcentages | | | | |
+| Salaire journalier et modification des pourcentages | ````Flight::route('GET /salaire', [SalaireController::class, 'showsalaire']);```` | SalaireController - showsalaire() | oui | E1 |
 
 ### 7.3 Captures d'écran
 

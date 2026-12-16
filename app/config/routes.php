@@ -7,4 +7,4 @@ use App\Controllers\InterventionController;
 Flight::route('GET /', [InterventionController::class, 'formulaire']);
 Flight::route('POST /intervention', [InterventionController::class, 'ajouter']);
 Flight::route('GET /liste', [InterventionController::class, 'liste']);
-Flight::route('GET /salaire', [InterventionController::class, 'showsalaire']);
+Flight::route('GET /salaire', [SalaireController::class, 'showsalaire']);
