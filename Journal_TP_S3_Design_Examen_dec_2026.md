@@ -449,11 +449,11 @@ Test réalisé (avant et après modification) :
 
 | Élément | Fichier ou dossier |
 |---|---|
-| Fichier de routes | |
-| Contrôleurs | |
-| Modèles ou accès base de données | |
-| Vues | |
-| Configuration de la base | |
+| Fichier de routes | config/routes.php |
+| Contrôleurs | Controllers/InterventionController.php |
+| Modèles ou accès base de données | Models/InterventionModel.php |
+| Vues | views/form.php |
+| Configuration de la base | database/basecorrige.php |
 
 ### 7.2 Pages réalisées
 
