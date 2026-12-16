@@ -62,6 +62,7 @@
     <input type="submit" value="ENregistrer">
 
 </form>
-<a href="/liste">Liste par jour</a>
+<p><a href="/liste/2026-12-14">Liste par jour</a></p>
+<p><a href="/salaire">Salaire journaliere des chauffeurs</a></p>
 </body>
 </html>
