@@ -7,13 +7,12 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $pdo->exec('PRAGMA foreign_keys = ON');
 
 $pdo->exec('DROP TABLE IF EXISTS INTERVENTION');
-$pdo->exec('DROP TABLE IF EXISTS AFFECTATION');
 $pdo->exec('DROP TABLE IF EXISTS PANNE');
-$pdo->exec('DROP TABLE IF EXISTS parcelle');
+$pdo->exec('DROP TABLE IF EXISTS PARAMETRE_SALAIRE');
+$pdo->exec('DROP TABLE IF EXISTS AFFECTATION');
+$pdo->exec('DROP TABLE IF EXISTS PARCELLE');
 $pdo->exec('DROP TABLE IF EXISTS CHAUFFEUR');
 $pdo->exec('DROP TABLE IF EXISTS TRACTEUR');
-$pdo->exec('DROP VIEW IF EXISTS parametre_salaire');
-$pdo->exec('DROP TABLE IF EXISTS parametre_salaire');
 
 
 $pdo->exec('CREATE TABLE CHAUFFEUR(
@@ -87,7 +86,8 @@ $st = $pdo->prepare('INSERT INTO CHAUFFEUR (nom) VALUES (?)');
 foreach ([
     ['Rakoto'],
     ['Rabe'],
-    ['Ranaivo']
+    ['Ranaivo'],
+    ['Andry']
 ] as $row) { $st->execute($row); }
 
 $st = $pdo->prepare('INSERT INTO TRACTEUR (nom) VALUES (?)');
@@ -109,6 +109,7 @@ foreach ([
     [1, 2, '2026-12-14'],
     [2, 1, '2026-12-15'],
     [3, 3, '2026-12-16'],
+    [4, 4, '2026-12-17']
 ] as $row) { $st->execute($row); }
 
 $st = $pdo->prepare('INSERT INTO PANNE (id_tracteur, dateDebut, dateFin) VALUES (?,?,?)');
@@ -127,7 +128,8 @@ foreach ([
     [1, 1, '2026-12-14 08:00', '2026-12-14 12:00', 150000, 30000],
     [1, 2, '2026-12-14 13:00', '2026-12-14 16:00', 100000, 20000],
     [2, 1, '2026-12-15 08:00', '2026-12-15 12:00', 120000, 25000],
-    [3, 2, '2026-12-16 08:00', '2026-12-16 11:00', 90000, 15000]
+    [3, 2, '2026-12-16 08:00', '2026-12-16 11:00', 90000, 15000],
+    [4, 1, '2026-12-17 08:00', '2026-12-17 11:00', 30000, 5000]
 ] as $row) {
     $st->execute($row);
 }
