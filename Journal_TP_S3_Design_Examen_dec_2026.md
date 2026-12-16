@@ -332,22 +332,7 @@ SELECT t.id,
         AND '2026-12-15' BETWEEN p.dateDebut AND p.dateFin
     )
 ```
-Array
-(
-    [0] => Array
-        (
-            [id] => 1
-            [nom] => Trac1
-        )
 
-    [1] => Array
-        (
-            [id] => 4
-            [nom] => Trac4
-        )
-
-)
----
 
 ## 6. Étape 4 – Salaire des chauffeurs
 
@@ -519,7 +504,7 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 ### Fonctionnalités opérationnelles
 
--
+- création intervention
 
 ### Points bloquants restants
 

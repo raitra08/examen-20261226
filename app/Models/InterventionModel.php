@@ -31,48 +31,69 @@ class InterventionModel
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function ajouterIntervention(
-        $tracteur,
-        $chauffeur,
-        $parcelle,
-        $dateDebut,
-        $dateFin,
-        $recette,
-        $gasoil
-    ) {
-        if (strtotime($dateFin) < strtotime($dateDebut)) {
-            throw new \Exception("La date de fin doit être après ou égale à la date de début.");
+    public function ajouterIntervention(): void
+    {
+        $req = Flight::request()->data;
+
+        $tracteur = $req->id_tracteur;
+        $chauffeur = $req->id_chauffeur;
+        $parcelle = $req->id_parcelle;
+        $dateDebut = $req->dateDebut;
+        $dateFin = $req->dateFin;
+        $recette = $req->recette;
+        $gasoil = $req->gasoil;
+
+        if ($dateFin < $dateDebut) {
+            throw new \Exception("Date invalide");
         }
 
-        $date = substr($dateDebut, 0, 10);
+        $date = substr($dateDebut, 0, 10); //satria tsy mitovy le date ao am affectation sy intervention
 
-        $sql = "SELECT id FROM AFFECTATION
-                WHERE id_tracteur = ?
-                AND id_chauffeur = ?
-                AND dateAffectation = ?";
+        $stmt = Flight::db()->prepare(
+            "SELECT id FROM AFFECTATION
+            WHERE id_tracteur = ?
+            AND id_chauffeur = ?
+            AND dateAffectation = ?"
+        );
 
-        $stmt = $this->db->prepare($sql);
         $stmt->execute([$tracteur, $chauffeur, $date]);
 
-        $affectation = $stmt->fetch(PDO::FETCH_ASSOC);
+        $affectation = $stmt->fetch();
 
         if (!$affectation) {
-            throw new \Exception("Aucune affectation trouvée pour ce tracteur et ce chauffeur à cette date.");
+            throw new \Exception("Affectation introuvable");
         }
 
-        $sql = "INSERT INTO INTERVENTION
+        $stat = Flight::db()->prepare(
+            "SELECT id FROM AFFECTATION
+            WHERE id_tracteur = $tracteur
+            AND id_chauffeur = $chauffeur"
+        );
+
+        $stat->execute([$tracteur, $chauffeur]);
+
+        $verifAff = $stat->fetch();
+
+        if ($verifAff) {
+            throw new \Exception("ce chauffeur est déjà affecté à un tracteur or un chauffeur ne peut pas être affecté à deux tracteurs le même jour");
+        }
+        else{   
+            $nouveau = Flight::db()->prepare(
+                "INSERT INTO INTERVENTION
                 (id_affectation, id_parcelle, dateDebut, dateFin, recette, gasoil)
-                VALUES (?, ?, ?, ?, ?, ?)";
+                VALUES (?, ?, ?, ?, ?, ?)"
+            );  
 
-        $stmt = $this->db->prepare($sql);
-
-        return $stmt->execute([
-            $affectation['id'],
-            $parcelle,
-            $dateDebut,
-            $dateFin,
-            $recette,
-            $gasoil
-        ]);
+            $nouveau->execute([
+                $affectation['id'],
+                $parcelle,
+                $dateDebut,
+                $dateFin,
+                $recette,
+                $gasoil
+            ]);
+        }
+        Flight::redirect('/');
     }
+
 }
