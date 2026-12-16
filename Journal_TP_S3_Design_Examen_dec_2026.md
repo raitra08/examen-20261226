@@ -422,16 +422,25 @@ Méthode choisie pour conserver les anciens salaires corrects (historique, date 
 Schéma de la table des pourcentages :
 
 ```sql
-
+CREATE TABLE PARAMETRE_SALAIRE (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER,
+    dateDebut TEXT NOT NULL,
+    dateFin TEXT,
+    versementMinimum REAL,
+    tauxSuperieur REAL,
+    tauxInferieur REAL,
+    FOREIGN KEY (id_tracteur) REFERENCES TRACTEUR(id)
+)
 ```
 
 Test réalisé (avant et après modification) :
 
 | Chauffeur | Jour | Salaire avant modification | Salaire après modification | Identique pour les anciens jours |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
-
+| Rakoto | 2026-12-15 | 24000 | 24000| oui |
+| Rabe | 2026-12-14 |50000 | 50000 | oui |
+| Ranaivo | 2026-12-16 | 18000 |18000 | oui |
 ---
 
 ## 7. Étape 5 – Application web (PHP Flight MVC)

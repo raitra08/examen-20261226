@@ -13,6 +13,7 @@ $pdo->exec('DROP TABLE IF EXISTS parcelle');
 $pdo->exec('DROP TABLE IF EXISTS CHAUFFEUR');
 $pdo->exec('DROP TABLE IF EXISTS TRACTEUR');
 $pdo->exec('DROP VIEW IF EXISTS parametre_salaire');
+$pdo->exec('DROP TABLE IF EXISTS parametre_salaire');
 
 
 $pdo->exec('CREATE TABLE CHAUFFEUR(
@@ -61,16 +62,16 @@ $pdo->exec('CREATE TABLE PANNE(
     FOREIGN KEY (id_tracteur) REFERENCES TRACTEUR(id)
 )');
 
-$pdo->exec('CREATE VIEW parametre_salaire AS
-    SELECT
-        a.id_tracteur,
-        MIN(i.recette) AS versementMinimum,
-        20 AS tauxSuperieur,
-        6 AS tauxInferieur
-    FROM affectation a
-    JOIN intervention i ON a.id = i.id_affectation
-    GROUP BY a.id_tracteur
-');
+$pdo->exec('CREATE TABLE PARAMETRE_SALAIRE (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER,
+    dateDebut TEXT NOT NULL,
+    dateFin TEXT,
+    versementMinimum REAL,
+    tauxSuperieur REAL,
+    tauxInferieur REAL,
+    FOREIGN KEY (id_tracteur) REFERENCES TRACTEUR(id)
+)');
 
 // $pdo->exec('CREATE TABLE SALAIRE(
 //     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -130,11 +131,23 @@ foreach ([
     $st->execute($row);
 }
 
-// $st = $pdo->prepare('INSERT INTO PARAMETRE_SALAIRE (pourcentageInferieur, pourcentageSuperieur, versement_min, dateDebut, dateFin) VALUES (?,?,?,?,?)');
-// foreach ([
-//     [8, 25, 50000, '2026-11-01', '2026-11-30'],
-//     [10, 30, 60000, '2026-12-01', NULL]
-// ] as $row) { $st->execute($row); }
+$st = $pdo->prepare('INSERT INTO PARAMETRE_SALAIRE
+(id_tracteur, dateDebut, dateFin, versementMinimum, tauxSuperieur, tauxInferieur)
+VALUES (?,?,?,?,?,?)');
+
+foreach ([
+    [1, '2026-12-01', '2026-12-31', 50000, 20, 6],
+    [2, '2026-12-01', '2026-12-31', 50000, 20, 6],
+    [3, '2026-12-01', '2026-12-31', 50000, 20, 6],
+    [4, '2026-12-01', '2026-12-31', 50000, 20, 6],
+
+    [1, '2027-01-01', NULL, 50000, 25, 8],
+    [2, '2027-01-01', NULL, 50000, 25, 8],
+    [3, '2027-01-01', NULL, 50000, 25, 8],
+    [4, '2027-01-01', NULL, 50000, 25, 8]
+] as $row) {
+    $st->execute($row);
+}
 
 echo "Base créée avec succès !\n\n";
 
@@ -219,7 +232,13 @@ $stmt = $pdo->query("
     FROM affectation a
     JOIN intervention i ON a.id = i.id_affectation
     JOIN chauffeur c ON c.id = a.id_chauffeur
-    JOIN parametre_salaire p ON a.id_tracteur = p.id_tracteur
+    JOIN parametre_salaire p
+    ON a.id_tracteur = p.id_tracteur
+    AND a.dateAffectation >= p.dateDebut
+    AND (
+        p.dateFin IS NULL
+        OR a.dateAffectation <= p.dateFin
+    )
     GROUP BY a.id_chauffeur, c.nom, a.dateAffectation, p.versementMinimum, p.tauxInferieur, p.tauxSuperieur
 ");
 

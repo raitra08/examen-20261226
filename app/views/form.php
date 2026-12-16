@@ -41,16 +41,16 @@
     </select>
 
     <p>Date de début :</p>
-    <input type="datetime-local" name="dateDebut" required>
+    <input type="text" name="dateDebut" value="2026-12-14" required>
 
     <p>Date de fin :</p>
-    <input type="datetime-local" name="dateFin" required>
+    <input type="text" name="dateFin" value="2026-12-15" required>
 
     <p>Recette :</p>
-    <input type="number" name="recette" step="0.01" min="0" required>
+    <input type="number" name="recette" min="0" required>
 
     <p>Gasoil :</p>
-    <input type="number" name="gasoil" step="0.01" min="0" required>
+    <input type="number" name="gasoil" min="0" required>
 
     <br><br>
     <button type="submit">Enregistrer</button>
