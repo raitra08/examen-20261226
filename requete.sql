@@ -25,3 +25,16 @@ SELECT DATE(dateDebut) as date,
 FROM intervention
 GROUP BY date
 ORDER BY date
+
+
+-- On souhaite noter les périodes où un tracteur était en panne (date de début, date de fin).
+--     1. Afficher les tracteurs disponibles à une date donnée
+SELECT t.id,
+       t.nom 
+FROM tracteur t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM panne p
+    WHERE p.id_tracteur = t.id
+    AND '2026-12-14' BETWEEN p.dateDebut AND p.dateFin
+);
