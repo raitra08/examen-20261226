@@ -164,3 +164,4 @@ print_r($resultats);
 
 $res = $stat->fetchAll(PDO::FETCH_ASSOC);
 print_r($res);
+print_r('coucou');
