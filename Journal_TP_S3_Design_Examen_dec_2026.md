@@ -464,7 +464,7 @@ Test réalisé (avant et après modification) :
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | | | | |
+| Saisie d'une intervention | ```Flight::route('GET /', [InterventionController::class, 'formulaire']);```| InterventionController - formulaire()| oui | E1 |
 | Liste par jour avec filtre sur la date | | | | |
 | Salaire journalier et modification des pourcentages | | | | |
 
