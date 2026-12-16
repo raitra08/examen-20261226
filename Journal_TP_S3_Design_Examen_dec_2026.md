@@ -450,7 +450,7 @@ Test réalisé (avant et après modification) :
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
 | Saisie d'une intervention | ```Flight::route('GET /', [InterventionController::class, 'formulaire']);```| InterventionController - formulaire()| oui | E2 |
-| Liste par jour avec filtre sur la date | | | | |
+| Liste par jour avec filtre sur la date | ```Flight::route('GET /liste', [ListeController::class, 'showliste']);``` | ListeController - showliste() | oui | E1 |
 | Salaire journalier et modification des pourcentages | ````Flight::route('GET /salaire', [SalaireController::class, 'showsalaire']);```` | SalaireController - showsalaire() | oui | E1 |
 
 ### 7.3 Captures d'écran
