@@ -6,8 +6,8 @@
     <title>Liste par jour</title>
 </head>
 <body>
-<p><a href="/">&larr; Retour à la liste</a></p>
-    <h1>Liste par Jour des interventions</h1>
+<p><a href="/">&larr; Retour au formulaire</a></p>
+    <h1>Liste par Jour des tracteurs et du chauffeur correspondant</h1>
     <table border="1" cellpadding="10">
     <tr><th>ID TRACTEUR </th><th>NOM TRACTEUR </th><th>ID CHAUFFEUR</th><th>NOM CHAUFFEUR</th><th>HECTARES TRAVAILLEES</th><th>MONTANT GESOIL (AR)</th></tr>
     <?php foreach ($tableliste as $l) { ?>
