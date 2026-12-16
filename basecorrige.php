@@ -113,6 +113,18 @@ foreach ([
     [3, '2026-12-30', '2026-12-15'],
     [2, '2026-12-30', '2026-12-16']
 ] as $row) { $st->execute($row); }
+$st = $pdo->prepare('INSERT INTO INTERVENTION
+(id_affectation, id_parcelle, dateDebut, dateFin, recette, gasoil)
+VALUES (?,?,?,?,?,?)');
+
+foreach ([
+    [1, 1, '2026-12-14 08:00', '2026-12-14 12:00', 150000, 30000],
+    [1, 2, '2026-12-14 13:00', '2026-12-14 16:00', 100000, 20000],
+    [2, 1, '2026-12-15 08:00', '2026-12-15 12:00', 120000, 25000],
+    [3, 2, '2026-12-16 08:00', '2026-12-16 11:00', 90000, 15000]
+] as $row) {
+    $st->execute($row);
+}
 
 // $st = $pdo->prepare('INSERT INTO PARAMETRE_SALAIRE (pourcentageInferieur, pourcentageSuperieur, versement_min, dateDebut, dateFin) VALUES (?,?,?,?,?)');
 // foreach ([
