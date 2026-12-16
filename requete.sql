@@ -38,3 +38,25 @@ WHERE NOT EXISTS (
     WHERE p.id_tracteur = t.id
     AND '2026-12-14' BETWEEN p.dateDebut AND p.dateFin
 );
+
+-- On souhaite gérer le salaire du chauffeur.
+-- On doit saisir le montant de la recette minimum par tracteur. La recette journalière d'un chauffeur correspond au total des recettes du tracteur pour la journée.
+-- Le chauffeur gagne 20 % de la recette journalière si celle-ci est supérieure ou égale à la recette minimum, et 6 % si elle est inférieure.
+--     1. Afficher le salaire journalier de chaque chauffeur
+-- Les pourcentages de calcul du salaire (6 %, 20 %) peuvent être modifiés. Vérifier que les anciens salaires restent corrects après une modification.
+
+SELECT
+    a.id_chauffeur,
+    a.dateAffectation AS jour,
+    SUM(i.recette) AS versementTotal,
+
+    CASE
+        WHEN SUM(versement) >= MIN(i.recette)
+        THEN 20
+        ELSE 6
+    END AS taux,
+
+    (SUM(versement) * taux ) / 100
+
+FROM affectation a
+JOIN intervention i ON a.id = i.id_affectation
