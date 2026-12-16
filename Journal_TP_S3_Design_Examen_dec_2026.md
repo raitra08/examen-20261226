@@ -116,9 +116,9 @@ PANNE (
 - Comment est modélisée la panne (période avec date de début et date de fin) ?
   Réponse : Dans la table PANNE, avec les colonnes dateDebut et dateFin, qui définissent la période d'indisponibilité du tracteur
 - Où est stocké le montant de recette minimum par tracteur ?
-  Réponse : Ce montant n'est pas encore stocké dans la base de données actuelle
+  Réponse : dans le tableau parametre_salaire
 - Où sont stockés les pourcentages de salaire (6 % et 20 %) ?
-  Réponse : 
+  Réponse : dans le tableau parametre_salaire
 
 ### 3.4 Script de création et données de test
 
