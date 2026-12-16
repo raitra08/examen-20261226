@@ -134,7 +134,7 @@ foreach ([
 
 echo "Base créée avec succès !\n\n";
 
-// --- VÉRIFICATION DIRECTE EN PHP ---
+// --- VÉRIFICATION ---
 echo "--- liste tracteur ---\n";
 $stmt = $pdo->query("
     SELECT a.id_tracteur, 
@@ -151,28 +151,26 @@ $stmt = $pdo->query("
 $resultats = $stmt->fetchAll(PDO::FETCH_ASSOC);
 print_r($resultats);
 
-// $stat = $pdo->query("
-//     SELECT 
-//         TOURNEE.dateDebut AS dateDebutTournee,
-//         TOURNEE.dateFin AS dateFinTournee,
-//         TOURNEE.recette,
-//         TOURNEE.carburant,
-//         TOURNEE.id_affectation,
-//         MOTO.id,
-//         MOTO.immatriculation,
-//         LIVREUR.id,
-//         LIVREUR.nom,
-//         DISTANCE.kilometresEffectues
-//     FROM TOURNEE
-//     JOIN DISTANCE 
-//         ON TOURNEE.id_distance = DISTANCE.id
-//     JOIN AFFECTATION
-//         ON TOURNEE.id_affectation = AFFECTATION.id
-//     JOIN MOTO 
-//             ON AFFECTATION.id_moto = MOTO.id
-//     JOIN LIVREUR
-//         ON AFFECTATION.id_livreur = LIVREUR.id
-// ");
+echo "--- benefice par tracteur ---\n";
+$stmt = $pdo->query("
+    SELECT a.id_tracteur,
+       MAX((i.recette - i.gasoil))as benefice
+    FROM affectation a 
+    JOIN intervention i ON a.id = i.id_affectation 
+    GROUP BY a.id_tracteur
+");
 
-// $res = $stat->fetchAll(PDO::FETCH_ASSOC);
-// print_r($res);
+$res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+print_r($res);
+
+echo "--- benefice par jour ---\n";
+$stmt = $pdo->query("
+    SELECT DATE(dateDebut) as date,
+       MAX((i.recette - i.gasoil))as beneficeDuJour
+    FROM INTERVENTION i
+    GROUP BY date
+    ORDER BY date
+");
+
+$res2 = $stmt->fetchAll(PDO::FETCH_ASSOC);
+print_r($res2);
