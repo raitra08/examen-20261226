@@ -18,6 +18,17 @@ class InterventionController
         ]);
     }
 
+    public function liste(): void
+    {
+        $model = new InterventionModel(Flight::db());
+
+        Flight::render('form', [
+            'tracteurs' => $model->getTracteurs(),
+            'chauffeurs' => $model->getChauffeurs(),
+            'parcelles' => $model->getParcelles()
+        ]);
+    }
+
     public function ajouter(): void
     {
         $req = Flight::request()->data;

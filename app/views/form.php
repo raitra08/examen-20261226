@@ -62,6 +62,6 @@
     <input type="submit" value="ENregistrer">
 
 </form>
-
+<a href="/liste">Liste par jour</a>
 </body>
 </html>
