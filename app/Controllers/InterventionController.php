@@ -38,10 +38,8 @@ class InterventionController
     public function ajouter(): void
     {
         $req = Flight::request()->data;
-
         $model = new InterventionModel(Flight::db());
 
-        try {
             $model->ajouterIntervention(
                 $req->id_tracteur,
                 $req->id_chauffeur,
@@ -53,9 +51,5 @@ class InterventionController
             );
 
             Flight::redirect('/');
-
-        } catch (\Exception $e) {
-            Flight::halt(400, $e->getMessage());
-        }
     }
 }
