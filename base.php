@@ -1,16 +1,17 @@
 <?php
-//  Exécuter dans le terminal avec : php database/init.php
+//  Exécuter dans le terminal avec : php database/cooperativeAgricole.php
 $pdo = new PDO('sqlite:' . __DIR__ . '/cooperativeAgricole.sqlite');
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 // -- Activer le contrôle des clés étrangères dans SQLite
-$pdo->exec('PRAGMA foreign_keys = ON;');
+$pdo->exec('PRAGMA foreign_keys = ON');
 
-$pdo->exec('DROP TABLE IF EXISTS TRACTEUR');
-$pdo->exec('DROP TABLE IF EXISTS CHAUFFEUR');
-$pdo->exec('DROP TABLE IF EXISTS PARCELLE');
-$pdo->exec('DROP TABLE IF EXISTS AFFECTATION');
 $pdo->exec('DROP TABLE IF EXISTS INTERVENTION');
+$pdo->exec('DROP TABLE IF EXISTS AFFECTATION');
+$pdo->exec('DROP TABLE IF EXISTS PANNE');
+$pdo->exec('DROP TABLE IF EXISTS parcelle');
+$pdo->exec('DROP TABLE IF EXISTS CHAUFFEUR');
+$pdo->exec('DROP TABLE IF EXISTS TRACTEUR');
 
 $pdo->exec('CREATE TABLE CHAUFFEUR(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -92,7 +93,7 @@ foreach ([
     ['Trac4']
 ] as $row) { $st->execute($row); }
 
-$st = $pdo->prepare('INSERT INTO PARCELLE (parcelle, surface) VALUES (?;?)');
+$st = $pdo->prepare('INSERT INTO PARCELLE (parcelle, surface) VALUES (?,?)');
 foreach ([
     ['Antanety', 12],
     ['Vinaninkarena', 7]
@@ -122,19 +123,18 @@ foreach ([
 echo "Base créée avec succès !\n\n";
 
 // --- VÉRIFICATION DIRECTE EN PHP ---
-// echo "--- Bénéfice total par moto ---\n";
-// $stmt = $pdo->query("
-//     SELECT
-//         MOTO.immatriculation,
-//         MOTO.id,
-//         SUM(TOURNEE.recette - TOURNEE.carburant) AS beneficeTotal
-//     FROM TOURNEE
-//     JOIN AFFECTATION
-//         ON TOURNEE.id_affectation = AFFECTATION.id
-//     JOIN MOTO
-//         ON AFFECTATION.id_moto = MOTO.id
-//     GROUP BY MOTO.immatriculation, MOTO.id
-// ");
+echo "--- liste tracteur ---\n";
+$stmt = $pdo->query("
+    SELECT a.id_tracteur, 
+    a.id_chauffeur, 
+    SUM(p.surface) as hectares_travaillees, 
+    SUM(recette) as recetteMontant,
+    SUM(gasoil) as gasoilMontant
+    FROM affectation a 
+    JOIN intervention i ON a.id = i.id_affectation
+    JOIN parcelle p ON p.id = i.id_parcelle 
+    GROUP BY i.id_affectation
+");
 
 $resultats = $stmt->fetchAll(PDO::FETCH_ASSOC);
 print_r($resultats);
@@ -162,5 +162,5 @@ print_r($resultats);
 //         ON AFFECTATION.id_livreur = LIVREUR.id
 // ");
 
-$res = $stat->fetchAll(PDO::FETCH_ASSOC);
-print_r($res);
+// $res = $stat->fetchAll(PDO::FETCH_ASSOC);
+// print_r($res);
