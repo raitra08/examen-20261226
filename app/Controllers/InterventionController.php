@@ -22,11 +22,14 @@ class InterventionController
     {
         $model = new InterventionModel(Flight::db());
 
-        Flight::render('form', [
-            'tracteurs' => $model->getTracteurs(),
-            'chauffeurs' => $model->getChauffeurs(),
-            'parcelles' => $model->getParcelles()
-        ]);
+        Flight::render('liste', ['intervention' => $model->getListe()]);
+    }
+
+    public function showsalaire(): void
+    {
+        $model = new InterventionModel(Flight::db());
+
+        Flight::render('salaire', ['salaires' => $model->getSalaire()]);
     }
 
     public function ajouter(): void
