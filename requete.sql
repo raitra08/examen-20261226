@@ -52,13 +52,54 @@ SELECT
     SUM(i.recette) AS versementTotal,
 
     CASE
-        WHEN SUM(versementTotal) >= MIN(i.recette)
+        WHEN SUM(i.recette) >= MIN(i.recette)
         THEN 20
         ELSE 6
     END AS taux,
 
-    ((SUM(versementTotal) * taux ) / 100)as salaire
+    SUM(t.recette)
+    CASE
+        WHEN SUM(t.recette) >= MIN(i.recette)
+        THEN 20
+        ELSE 6
+    END / 100 AS salaire
 
 FROM affectation a
 JOIN intervention i ON a.id = i.id_affectation
 JOIN chauffeur c ON c.id = a.id_affectation
+JOIN parametre_salaire p ON
+
+SELECT
+    a.id_chauffeur,
+    c.nom,
+    a.dateAffectation AS jour,
+    SUM(i.recette) AS versementTotal,
+
+    CASE
+        WHEN SUM(i.recette) >= p.versementMinimum
+        THEN p.tauxSuperieur
+        ELSE p.tauxInferieur
+    END AS taux,
+
+    SUM(i.recette) *
+    CASE
+        WHEN SUM(i.recette) >= p.versementMinimum
+        THEN p.tauxSuperieur
+        ELSE p.tauxInferieur
+    END / 100 AS salaire
+
+FROM affectation a
+JOIN intervention i ON a.id = i.id_affectation
+JOIN chauffeur c ON c.id = a.id_chauffeur
+JOIN parametre_salaire p ON a.dateAffectation >= p.dateDebut
+GROUP BY a.id_chauffeur, c.nom, a.dateAffectation, p.versementMinimum, p.tauxInferieur, p.tauxSuperieur;
+
+CREATE VIEW parametre_salaire AS
+SELECT
+    a.id_tracteur,
+    MIN(i.recette) AS versementMinimum,
+    20 AS tauxSuperieur,
+    6 AS tauxInferieur
+FROM affectation a
+JOIN intervention i ON a.id = i.id_affectation
+GROUP BY a.id_tracteur

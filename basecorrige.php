@@ -12,6 +12,8 @@ $pdo->exec('DROP TABLE IF EXISTS PANNE');
 $pdo->exec('DROP TABLE IF EXISTS parcelle');
 $pdo->exec('DROP TABLE IF EXISTS CHAUFFEUR');
 $pdo->exec('DROP TABLE IF EXISTS TRACTEUR');
+$pdo->exec('DROP VIEW IF EXISTS parametre_salaire');
+
 
 $pdo->exec('CREATE TABLE CHAUFFEUR(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,14 +61,16 @@ $pdo->exec('CREATE TABLE PANNE(
     FOREIGN KEY (id_tracteur) REFERENCES TRACTEUR(id)
 )');
 
-// $pdo->exec('CREATE TABLE PARAMETRE_SALAIRE(
-//     id INTEGER PRIMARY KEY AUTOINCREMENT,
-//     pourcentageInferieur REAL,
-//     pourcentageSuperieur REAL,
-//     versement_min REAL,
-//     dateDebut TEXT,
-//     dateFin TEXT
-// )');
+$pdo->exec('CREATE VIEW parametre_salaire AS
+    SELECT
+        a.id_tracteur,
+        MIN(i.recette) AS versementMinimum,
+        20 AS tauxSuperieur,
+        6 AS tauxInferieur
+    FROM affectation a
+    JOIN intervention i ON a.id = i.id_affectation
+    GROUP BY a.id_tracteur
+');
 
 // $pdo->exec('CREATE TABLE SALAIRE(
 //     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -108,10 +112,10 @@ foreach ([
 
 $st = $pdo->prepare('INSERT INTO PANNE (id_tracteur, dateDebut, dateFin) VALUES (?,?,?)');
 foreach ([
-    [1, '2026-12-03', '2026-12-14'],
-    [1, '2026-12-30', '2026-12-15'],
-    [3, '2026-12-30', '2026-12-15'],
-    [2, '2026-12-30', '2026-12-16']
+    [1, '2026-12-14', '2026-12-14'],
+    [2, '2026-12-15', '2026-12-15'],
+    [3, '2026-12-15', '2026-12-15'],
+    [4, '2026-12-16', '2026-12-16'],
 ] as $row) { $st->execute($row); }
 $st = $pdo->prepare('INSERT INTO INTERVENTION
 (id_affectation, id_parcelle, dateDebut, dateFin, recette, gasoil)
@@ -174,3 +178,50 @@ $stmt = $pdo->query("
 
 $res2 = $stmt->fetchAll(PDO::FETCH_ASSOC);
 print_r($res2);
+
+echo "--- tracteur disponible le 15-12-2026 ---\n";
+$stmt = $pdo->query("
+    SELECT t.id,
+       t.nom 
+    FROM tracteur t
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM panne p
+        WHERE p.id_tracteur = t.id
+        AND '2026-12-15' BETWEEN p.dateDebut AND p.dateFin
+    )
+");
+
+$res3 = $stmt->fetchAll(PDO::FETCH_ASSOC);
+print_r($res3);
+
+echo "--- salaire chauffeur ---\n";
+$stmt = $pdo->query("
+   SELECT
+    a.id_chauffeur,
+    c.nom,
+    a.dateAffectation AS jour,
+    SUM(i.recette) AS versementTotal,
+
+    CASE
+        WHEN SUM(i.recette) >= p.versementMinimum
+        THEN p.tauxSuperieur
+        ELSE p.tauxInferieur
+    END AS taux,
+
+    SUM(i.recette) *
+    CASE
+        WHEN SUM(i.recette) >= p.versementMinimum
+        THEN p.tauxSuperieur
+        ELSE p.tauxInferieur
+    END / 100 AS salaire
+
+    FROM affectation a
+    JOIN intervention i ON a.id = i.id_affectation
+    JOIN chauffeur c ON c.id = a.id_chauffeur
+    JOIN parametre_salaire p ON a.id_tracteur = p.id_tracteur
+    GROUP BY a.id_chauffeur, c.nom, a.dateAffectation, p.versementMinimum, p.tauxInferieur, p.tauxSuperieur
+");
+
+$res4 = $stmt->fetchAll(PDO::FETCH_ASSOC);
+print_r($res4);
