@@ -9,30 +9,16 @@
 <p><a href="/">&larr; Retour à la liste</a></p>
     <h1>Salaire Journaliere des chauffeur</h1>
     <table border="1" cellpadding="10">
-    <tr><th>ID CHAUFFEUR</th><th>NOM</th><th></th><th>DATE</th><th>SALAIRE</th><th>TAUX</th></tr>
-    <?php foreach ($intervention as $i) { ?>
+    <tr><th>ID CHAUFFEUR</th><th>NOM</th><th>DATE</th><th>SALAIRE</th><th>TAUX</th></tr>
+    <?php foreach ($salaires as $s) { ?>
         <tr>
-        <td><?= $i['id'] ?></td>
-        <td><?= htmlspecialchars($i['id_chauffeur']) ?></td>
-        <td><?= htmlspecialchars($i['nom']) ?></td>
-        <td><?= htmlspecialchars($i['dateAffectation']) ?></td>
-        <td><?= htmlspecialchars($i['salaire']) ?></td>
-        <td><?= htmlspecialchars($i['taux']) ?></td>
+        <td><?= htmlspecialchars($s['id_chauffeur']) ?></td>
+        <td><?= htmlspecialchars($s['nom']) ?></td>
+        <td><?= htmlspecialchars($s['jour']) ?></td>
+        <td><?= htmlspecialchars($s['salaire']) ?></td>
+        <td><?= htmlspecialchars($s['taux']) ?></td>
         </tr>
     <?php } ?>
     </table>
 </body>
 </html>
-.id_chauffeur, c.nom, a.dateAffectation AS jour, SUM(i.recette) AS versementTotal,
-        CASE
-            WHEN SUM(i.recette) >= p.versementMinimum
-            THEN p.tauxSuperieur
-            ELSE p.tauxInferieur
-        END AS taux,
-
-        SUM(i.recette) *
-        CASE
-            WHEN SUM(i.recette) >= p.versementMinimum
-            THEN p.tauxSuperieur
-            ELSE p.tauxInferieur
-        END / 100 AS salaire

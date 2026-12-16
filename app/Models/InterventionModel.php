@@ -39,7 +39,12 @@ class InterventionModel
 
     public function getSalaire()
     {
-        $sql = "SELECT a.id_chauffeur, c.nom, a.dateAffectation AS jour, SUM(i.recette) AS versementTotal,
+        $sql = "SELECT
+        a.id_chauffeur,
+        c.nom,
+        a.dateAffectation AS jour,
+        SUM(i.recette) AS versementTotal,
+
         CASE
             WHEN SUM(i.recette) >= p.versementMinimum
             THEN p.tauxSuperieur
@@ -53,8 +58,11 @@ class InterventionModel
             ELSE p.tauxInferieur
         END / 100 AS salaire
 
-        FROM affectation a JOIN intervention i ON a.id = i.id_affectation
-        JOIN chauffeur c ON c.id = a.id_chauffeur JOIN parametre_salaire p ON a.id_tracteur = p.id_tracteur
+        FROM affectation a
+        JOIN intervention i ON a.id = i.id_affectation
+        JOIN chauffeur c ON c.id = a.id_chauffeur
+        JOIN parametre_salaire p
+        ON a.id_tracteur = p.id_tracteur
         AND a.dateAffectation >= p.dateDebut
         AND (
             p.dateFin IS NULL
