@@ -47,16 +47,18 @@ WHERE NOT EXISTS (
 
 SELECT
     a.id_chauffeur,
+    c.nom,
     a.dateAffectation AS jour,
     SUM(i.recette) AS versementTotal,
 
     CASE
-        WHEN SUM(versement) >= MIN(i.recette)
+        WHEN SUM(versementTotal) >= MIN(i.recette)
         THEN 20
         ELSE 6
     END AS taux,
 
-    (SUM(versement) * taux ) / 100
+    ((SUM(versementTotal) * taux ) / 100)as salaire
 
 FROM affectation a
 JOIN intervention i ON a.id = i.id_affectation
+JOIN chauffeur c ON c.id = a.id_affectation
