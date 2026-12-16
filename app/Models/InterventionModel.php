@@ -31,9 +31,9 @@ class InterventionModel
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
     
-    public function getListe($date)
+    public function getListe()
     {
-        $sql = "SELECT * FROM INTERVENTION WHERE DATE(dateDebut)='$date'";
+        $sql = "SELECT * FROM INTERVENTION ORDER BY DATE(dateDebut)";
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 

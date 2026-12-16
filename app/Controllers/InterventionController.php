@@ -18,14 +18,11 @@ class InterventionController
         ]);
     }
 
-    public function liste($date): void
+    public function liste(): void
     {
         $model = new InterventionModel(Flight::db());
 
-        Flight::render('liste', [
-            'intervention' => $model->getListe($date),
-            'date' => $date
-        ]);
+        Flight::render('liste', ['intervention' => $model->getListe()]);
     }
 
     public function showsalaire(): void

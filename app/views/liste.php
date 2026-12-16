@@ -7,7 +7,7 @@
 </head>
 <body>
 <p><a href="/">&larr; Retour à la liste</a></p>
-    <h1>Liste par Jour des interventions le : <?=$date?></h1>
+    <h1>Liste par Jour des interventions</h1>
     <table border="1" cellpadding="10">
     <tr><th>ID</th><th>ID AFFECTATION</th><th>DATE DEBUT</th><th>DATE FIN</th><th>MONTANT RECETTE (AR)</th><th>MONTANT GESOIL (AR)</th></tr>
     <?php foreach ($intervention as $i) { ?>
