@@ -55,35 +55,120 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Table | Rôle | Colonnes principales |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+ CHAUFFEUR | Stocker les informations des chauffeurs. | id, nom |
+| TRACTEUR | Enregistrer les tracteurs de la coopérative. | id, nom |
+| PARCELLE | Enregistrer les parcelles agricoles et leurs superficies. | id, parcelle, surface |
+| AFFECTATION | Associer un tracteur à un chauffeur à une date donnée. | id, id_tracteur, id_chauffeur, dateAffectation |
+| INTERVENTION | Enregistrer les travaux agricoles effectués sur une parcelle, ainsi que les recettes et les dépenses en gasoil. | id, id_affectation, id_parcelle, dateDebut, dateFin, recette, gasoil |
+| PANNE | Enregistrer les périodes de panne des tracteurs. | id, id_tracteur, dateDebut, dateFin |
+
 
 ### 3.2 Schéma (MCD ou MLD)
 
 Coller ici le schéma (image ou texte) :
 
 ```text
+CHAUFFEUR (
+    id PK,
+    nom
+)
 
+TRACTEUR (
+    id PK,
+    nom
+)
+
+PARCELLE (
+    id PK,
+    parcelle,
+    surface
+)
+
+AFFECTATION (
+    id PK,
+    id_tracteur FK -> TRACTEUR(id),
+    id_chauffeur FK -> CHAUFFEUR(id),
+    dateAffectation
+)
+
+INTERVENTION (
+    id PK,
+    id_affectation FK -> AFFECTATION(id),
+    id_parcelle FK -> PARCELLE(id),
+    dateDebut,
+    dateFin,
+    recette,
+    gasoil
+)
+
+PANNE (
+    id PK,
+    id_tracteur FK -> TRACTEUR(id),
+    dateDebut,
+    dateFin
+)
 ```
 
 ### 3.3 Choix de conception à justifier
 
 - Où est enregistré le couple chauffeur et tracteur pour une journée ?
-  Réponse : table affectation
+  Réponse : Dans la table AFFECTATION, qui associe un chauffeur à un tracteur avec une date d'affectation (dateAffectation)
 - Comment est modélisée la panne (période avec date de début et date de fin) ?
-  Réponse :
+  Réponse : Dans la table PANNE, avec les colonnes dateDebut et dateFin, qui définissent la période d'indisponibilité du tracteur
 - Où est stocké le montant de recette minimum par tracteur ?
-  Réponse : 
+  Réponse : Ce montant n'est pas encore stocké dans la base de données actuelle
 - Où sont stockés les pourcentages de salaire (6 % et 20 %) ?
-  Réponse :
+  Réponse : 
 
 ### 3.4 Script de création et données de test
 
 Fichiers du dépôt : `sql/` (indiquer les noms)
 
 ```sql
--- Coller ici les instructions principales (CREATE TABLE)
+CREATE TABLE CHAUFFEUR (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT
+);
+
+CREATE TABLE TRACTEUR (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT
+);
+
+CREATE TABLE PARCELLE (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    parcelle TEXT,
+    surface REAL
+);
+
+CREATE TABLE AFFECTATION (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER,
+    id_chauffeur INTEGER,
+    dateAffectation DATE,
+    FOREIGN KEY (id_tracteur) REFERENCES TRACTEUR(id),
+    FOREIGN KEY (id_chauffeur) REFERENCES CHAUFFEUR(id)
+);
+
+CREATE TABLE INTERVENTION (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_affectation INTEGER NOT NULL,
+    id_parcelle INTEGER NOT NULL,
+    dateDebut TEXT NOT NULL,
+    dateFin TEXT NOT NULL,
+    recette REAL,
+    gasoil REAL,
+    FOREIGN KEY (id_affectation) REFERENCES AFFECTATION(id),
+    FOREIGN KEY (id_parcelle) REFERENCES PARCELLE(id)
+);
+
+CREATE TABLE PANNE (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_tracteur INTEGER,
+    dateDebut TEXT,
+    dateFin TEXT,
+    FOREIGN KEY (id_tracteur) REFERENCES TRACTEUR(id)
+);
 ```
 
 Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours couverts.
