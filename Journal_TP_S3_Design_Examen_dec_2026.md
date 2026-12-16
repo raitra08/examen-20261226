@@ -463,7 +463,7 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 
--
+- Page de la liste par jour (demande 1) avec un filtre sur la date
 -
 
 ---
@@ -519,4 +519,4 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 Nous déclarons que chaque membre du binôme peut expliquer l'ensemble du code et des requêtes rendus.
 
-Signatures (noms) : 
+Signatures (noms) : AINA NIRINA Ny Antsa Vahina et RAHAMISON Raitra Lahatriniavo
