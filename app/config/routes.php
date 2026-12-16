@@ -6,3 +6,4 @@ use App\Controllers\InterventionController;
 // Routes publiques
 Flight::route('GET /', [InterventionController::class, 'formulaire']);
 Flight::route('POST /intervention', [InterventionController::class, 'ajouter']);
+Flight::route('GET /liste', [InterventionController::class, 'liste']);
