@@ -116,9 +116,9 @@ PANNE (
 - Comment est modélisée la panne (période avec date de début et date de fin) ?
   Réponse : Dans la table PANNE, avec les colonnes dateDebut et dateFin, qui définissent la période d'indisponibilité du tracteur
 - Où est stocké le montant de recette minimum par tracteur ?
-  Réponse : Ce montant n'est pas encore stocké dans la base de données actuelle
+  Réponse : dans le tableau parametre_salaire
 - Où sont stockés les pourcentages de salaire (6 % et 20 %) ?
-  Réponse : 
+  Réponse : dans le tableau parametre_salaire
 
 ### 3.4 Script de création et données de test
 
@@ -457,16 +457,16 @@ Test réalisé (avant et après modification) :
 | Fichier de routes | config/routes.php |
 | Contrôleurs | Controllers/InterventionController.php |
 | Modèles ou accès base de données | Models/InterventionModel.php |
-| Vues | views/form.php |
+| Vues | views/form.php, liste.php,salaire.php |
 | Configuration de la base | database/basecorrige.php |
 
 ### 7.2 Pages réalisées
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | ```Flight::route('GET /', [InterventionController::class, 'formulaire']);```| InterventionController - formulaire()| oui | E1 |
-| Liste par jour avec filtre sur la date | | | | |
-| Salaire journalier et modification des pourcentages | | | | |
+| Saisie d'une intervention | ```Flight::route('GET /', [InterventionController::class, 'formulaire']);```| InterventionController - formulaire()| oui | E2 |
+| Liste par jour avec filtre sur la date | ```Flight::route('GET /liste', [ListeController::class, 'showliste']);``` | ListeController - showliste() | oui | E1 |
+| Salaire journalier et modification des pourcentages | ````Flight::route('GET /salaire', [SalaireController::class, 'showsalaire']);```` | SalaireController - showsalaire() | oui | E1 |
 
 ### 7.3 Captures d'écran
 
@@ -478,7 +478,7 @@ Ajouter les images dans le dossier `captures/` du dépôt et les référencer :
 
 ### 7.4 Fonctionnalités non terminées ou limites connues
 
--
+- Page de la liste par jour (demande 1) avec un filtre sur la date
 -
 
 ---
@@ -534,4 +534,4 @@ Décrire un cas où la réponse proposée était fausse ou inadaptée, et la cor
 
 Nous déclarons que chaque membre du binôme peut expliquer l'ensemble du code et des requêtes rendus.
 
-Signatures (noms) : 
+Signatures (noms) : AINA NIRINA Ny Antsa Vahina et RAHAMISON Raitra Lahatriniavo

@@ -2,6 +2,8 @@
 
 use App\Controllers\AuthController;
 use App\Controllers\InterventionController;
+use App\Controllers\ListeController;
+use App\Controllers\SalaireController;
 
 // Routes publiques
 Flight::route('GET /', [InterventionController::class, 'formulaire']);

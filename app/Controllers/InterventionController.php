@@ -25,13 +25,6 @@ class InterventionController
         Flight::render('liste', ['intervention' => $model->getListe()]);
     }
 
-    public function showsalaire(): void
-    {
-        $model = new InterventionModel(Flight::db());
-
-        Flight::render('salaire', ['salaires' => $model->getSalaire()]);
-    }
-
     public function ajouter(): void
     {
         $req = Flight::request()->data;
