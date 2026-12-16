@@ -40,8 +40,8 @@ class InterventionModel
         $recette,
         $gasoil
     ) {
-        if (strtotime($dateFin) <= strtotime($dateDebut)) {
-            throw new \Exception("La date de fin doit être après la date de début.");
+        if (strtotime($dateFin) < strtotime($dateDebut)) {
+            throw new \Exception("La date de fin doit être après ou égale à la date de début.");
         }
 
         $date = substr($dateDebut, 0, 10);

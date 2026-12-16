@@ -172,8 +172,13 @@ CREATE TABLE PANNE (
 ```
 
 Jeu de données : nombre de tracteurs, de chauffeurs, d'interventions, de jours couverts.
-
----
+Nombre de tracteurs : 4
+Nombre de chauffeurs : 3
+Nombre de parcelles : 2
+Nombre d'interventions : 0 actuellement (aucune intervention n'est insérée dans le script)
+Nombre d'affectations : 3
+Nombre de pannes : 4
+Jours couverts par les affectations : du 14 au 16 décembre 2026
 
 ## 4. Étape 2 – Requêtes SQL : activité et bénéfices
 

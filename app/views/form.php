@@ -10,7 +10,7 @@
 
 <form action="/intervention" method="POST">
 
-    <p>Tracteur :</p>
+    <p>Tracteur :
     <select name="id_tracteur" required>
         <option value="">Choisir un tracteur</option>
         <?php foreach ($tracteurs as $t) { ?>
@@ -19,8 +19,9 @@
             </option>
         <?php } ?>
     </select>
+    </p>
 
-    <p>Chauffeur :</p>
+    <p>Chauffeur :
     <select name="id_chauffeur" required>
         <option value="">Choisir un chauffeur</option>
         <?php foreach ($chauffeurs as $c) { ?>
@@ -29,8 +30,9 @@
             </option>
         <?php } ?>
     </select>
+    </p>
 
-    <p>Parcelle :</p>
+    <p>Parcelle :
     <select name="id_parcelle" required>
         <option value="">Choisir une parcelle</option>
         <?php foreach ($parcelles as $p) { ?>
@@ -39,21 +41,25 @@
             </option>
         <?php } ?>
     </select>
+    </p>
 
-    <p>Date de début :</p>
-    <input type="datetime-local" name="dateDebut" required>
+    <p>Date de début :
+    <input type="text" value="2026-12-14 08:00" name="dateDebut" required>
+    </p>
 
-    <p>Date de fin :</p>
-    <input type="datetime-local" name="dateFin" required>
+    <p>Date de fin :
+    <input type="text" value="2026-12-14 08:00" name="dateFin" required>
+    </p>
 
-    <p>Recette :</p>
-    <input type="number" name="recette" step="0.01" min="0" required>
+    <p>Recette :
+    <input type="number" name="recette" min="0" required>
+    </p>
 
-    <p>Gasoil :</p>
-    <input type="number" name="gasoil" step="0.01" min="0" required>
+    <p>Gasoil :
+    <input type="number" name="gasoil" min="0" required>
+    </p>
 
-    <br><br>
-    <button type="submit">Enregistrer</button>
+    <input type="submit" value="ENregistrer">
 
 </form>
 

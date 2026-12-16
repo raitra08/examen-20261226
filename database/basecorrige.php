@@ -117,6 +117,7 @@ foreach ([
     [3, '2026-12-15', '2026-12-15'],
     [4, '2026-12-16', '2026-12-16'],
 ] as $row) { $st->execute($row); }
+
 $st = $pdo->prepare('INSERT INTO INTERVENTION
 (id_affectation, id_parcelle, dateDebut, dateFin, recette, gasoil)
 VALUES (?,?,?,?,?,?)');
