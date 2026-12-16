@@ -8,5 +8,5 @@ use App\Controllers\SalaireController;
 // Routes publiques
 Flight::route('GET /', [InterventionController::class, 'formulaire']);
 Flight::route('POST /intervention', [InterventionController::class, 'ajouterIntervention']);
-Flight::route('GET /liste', [InterventionController::class, 'liste']);
-Flight::route('GET /salaire', [InterventionController::class, 'showsalaire']);
+Flight::route('GET /liste', [ListeController::class, 'showliste']);
+Flight::route('GET /salaire', [SalaireController::class, 'showsalaire']);
