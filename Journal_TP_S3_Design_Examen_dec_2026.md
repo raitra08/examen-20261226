@@ -43,7 +43,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
-| 10:20 | requete |  | |
+| 10:20 | requete | "Étape 1 – Conception bbdd" |  Étape 1 – Conception et base de données |
 | | | | |
 | | | | |
 
