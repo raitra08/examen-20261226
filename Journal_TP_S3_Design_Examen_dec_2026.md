@@ -14,7 +14,7 @@
 | Lien du dépôt Git | https://github.com/raitra08/examen-20261226.git |
 | SGBD choisi (MySQL ou PostgreSQL) | sqlite |
 | Heure de début du TP | 9:20 |
-| Heure de fin du TP | |
+| Heure de fin du TP | 16:30|
 
 ### Membres du binôme
 
@@ -35,7 +35,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | 2. Requêtes SQL : activité et bénéfices | E1 | 9:20 | 9:45 | oui |
 | 3. Pannes et disponibilité | E1 | 9:45 | 10:00 | oui |
 | 4. Salaire et pourcentages modifiables | E1 - E2 | 10:00 | 10:45 | partielle |
-| 5. Application web (3 pages) | E1, E2 | 10:45| | partielle | 
+| 5. Application web (3 pages) | E1, E2 | 10:45| 16:30| partielle | 
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
 
