@@ -247,3 +247,5 @@ $stmt = $pdo->query("
 
 $res4 = $stmt->fetchAll(PDO::FETCH_ASSOC);
 print_r($res4);
+
+//  commentaire kely
