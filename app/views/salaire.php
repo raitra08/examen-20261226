@@ -6,7 +6,7 @@
     <title>Salaire</title>
 </head>
 <body>
-<p><a href="/">&larr; Retour à la liste</a></p>
+<p><a href="/">&larr; Retour au formulaire</a></p>
     <h1>Salaire Journaliere des chauffeur</h1>
     <table border="1" cellpadding="10">
     <tr><th>ID CHAUFFEUR</th><th>NOM</th><th>DATE</th><th>SALAIRE</th><th>TAUX</th></tr>
