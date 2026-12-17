@@ -174,7 +174,7 @@ print_r($resultats);
 echo "--- benefice par tracteur ---\n";
 $stmt = $pdo->query("
     SELECT a.id_tracteur,
-       MAX((i.recette - i.gasoil))as benefice
+       SUM((i.recette - i.gasoil))as benefice
     FROM affectation a 
     JOIN intervention i ON a.id = i.id_affectation 
     GROUP BY a.id_tracteur
@@ -186,7 +186,7 @@ print_r($res);
 echo "--- benefice par jour ---\n";
 $stmt = $pdo->query("
     SELECT DATE(dateDebut) as date,
-       MAX((i.recette - i.gasoil))as beneficeDuJour
+       SUM((i.recette - i.gasoil))as beneficeDuJour
     FROM INTERVENTION i
     GROUP BY date
     ORDER BY date
